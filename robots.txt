@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://basketballduels.codes/sitemap.xml
