@@ -36,8 +36,26 @@ if (navToggle && navigation) {
       navToggle.focus();
     }
   });
-  window.matchMedia('(min-width: 741px)').addEventListener('change', close);
+  window.matchMedia('(min-width: 841px)').addEventListener('change', close);
   document.documentElement.classList.add('js-nav');
+}
+
+const updates = document.querySelector('[data-updates]');
+const updatesToggle = updates?.querySelector('[data-updates-toggle]');
+if (updatesToggle) {
+  const viewport = updates.querySelector('.updates-window');
+  viewport.addEventListener('focusout', (event) => {
+    if (!viewport.contains(event.relatedTarget)) viewport.scrollLeft = 0;
+  });
+  updatesToggle.addEventListener('click', () => {
+    const paused = updates.classList.toggle('is-paused');
+    const label = paused ? 'Resume updates' : 'Pause updates';
+    updatesToggle.setAttribute('aria-pressed', String(paused));
+    updatesToggle.setAttribute('aria-label', label);
+    updatesToggle.title = label;
+  });
+  updatesToggle.hidden = false;
+  updates.classList.add('is-running');
 }
 
 const copyFeedback = document.querySelector('[data-copy-feedback]');
